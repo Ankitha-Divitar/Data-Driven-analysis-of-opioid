@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Death Rate Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        /* General Reset and Base Styling */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #444;
+            margin-top: 20px;
+        }
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+        }
+        .navbar .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar ul li {
+            display: inline;
+        }
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .navbar ul li a:hover {
+            text-decoration: underline;
+        }
+        /* Form Container */
+        .form-container {
+            max-width: 500px;
+            background: white;
+            margin: 30px auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        .form-container label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .form-container input, .form-container select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .form-container input[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+        .form-container input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <div class="logo">Drug Overdose Death Rate Predictor</div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/chatbot">Chatbot</a></li>
+        </ul>
+         <!-- Logout button -->
+         <div class="d-flex">
+            <a class="btn btn-danger" style="color: white;" href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- Page Title -->
+    <h1>Predict Death Rate</h1>
+
+   <!-- Form Section -->
+    <div class="form-container">
+        <form method="post" action="{{ url_for('index') }}">
+            <label for="year">Year</label>
+            <input type="number" id="year" name="year" required>
+
+            <label for="age">Age</label>
+            <select id="age" name="age" required>
+                <option value="0">Under 15</option>
+                <option value="1">15-24</option>
+                <option value="2">25-34</option>
+                <option value="3">35-44</option>
+                <option value="4">45-54</option>
+                <option value="5">55-64</option>
+                <option value="6">65-74</option>
+                <option value="7">75-84</option>
+                <option value="8">85 and over</option>
+                <option value="9">All ages</option>
+            </select>
+
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+                <option value="0">Male</option>
+                <option value="1">Female</option>
+                <option value="2">Unknown</option>
+            </select>
+
+            <label for="hispanic">Are you Asian or not?</label>
+            <select id="hispanic" name="hispanic" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label for="race">Race</label>
+            <select id="race" name="race" required>
+                <option value="0">Asian</option>
+                <option value="1">White</option>
+                <option value="2">Native Black</option>
+                <option value="3">Black American</option>
+                <option value="4">American Indian</option>
+                <option value="5">Asian Pacific Islander</option>
+                <option value="6">Hispanic Latino</option>
+                <option value="7">Native Hawaiian</option>
+                <option value="8">Unknown</option>
+            </select>
+
+            <label for="panel">Panel Type</label>
+            <select id="panel" name="panel" required>
+                <option value="0">All Drug</option>
+                <option value="1">Opioid</option>
+                <option value="2">Heroin</option>
+                <option value="3">Methadone</option>
+                <option value="4">Natural and Semisynthetic Opioids</option>
+                <option value="5">Other Synthetic Opioids</option>
+            </select>
+
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" placeholder="Fetching your location..." readonly required>
+
+            <input type="submit" value="Predict">
+        </form>
+    </div>
+
+    <script>
+        // Use a public geolocation API to fetch the location based on IP address
+        fetch('https://ipapi.co/json/')
+            .then(response => response.json())
+            .then(data => {
+                const locationField = document.getElementById('location');
+                locationField.value = `${data.city}, ${data.region}, ${data.country}`;
+            })
+            .catch(error => {
+                console.error('Error fetching location:', error);
+                document.getElementById('location').value = "Unable to fetch location";
+            });
+    </script>
+
+</body>
+</html>
